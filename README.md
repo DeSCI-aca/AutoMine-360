@@ -24,6 +24,28 @@ AutoMine-360 is a long-term multimodal dataset for surround-view perception and 
 
 LiDAR is the primary sensor. The odometry poses refer to GNSS, not LiDAR. GNSS is mounted approximately 30 cm below LiDAR; this is an installation estimate, not a calibrated transform. See the [calibration conventions](automine_devkit/DATA_FORMAT.md#calibration-conventions) for the pending sensor pairs.
 
+## Supplementary sequences
+
+### ZFS0 — Infrared and ZED 2i stereo
+
+ZFS0 provides two additional non-surround camera groups: one infrared stream and one ZED 2i stereo pair. The streams use the same data format as the MX series, with a different camera configuration.
+
+| Infrared visualization | ZED 2i stereo view A | ZED 2i stereo view B |
+| --- | --- | --- |
+| ![ZFS0 infrared visualization](docs/images/zfs0-infrared.png) | ![ZFS0 ZED 2i stereo view A](docs/images/zfs0-zed-view-a.png) | ![ZFS0 ZED 2i stereo view B](docs/images/zfs0-zed-view-b.png) |
+
+### WBS0 — Wide-body mining truck
+
+WBS0 shows camera and LiDAR observations collected with a wide-body mining truck. It uses the same data format as the MX series.
+
+![WBS0 camera visualization from the wide-body mining truck](docs/images/wbs0-camera.png)
+
+*WBS0 camera views.*
+
+![WBS0 LiDAR point cloud visualization](docs/images/wbs0-lidar.png)
+
+*WBS0 LiDAR point cloud.*
+
 ## Quickstart
 
 ```bash
