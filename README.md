@@ -28,7 +28,7 @@ LiDAR is the primary sensor. The odometry poses refer to GNSS, not LiDAR. GNSS i
 
 ### ZFS0 — Infrared and ZED 2i stereo
 
-ZFS0 provides two additional non-surround camera groups: one infrared stream and one ZED 2i stereo pair. The streams use the same data format as the MX series, with a different camera configuration.
+ZFS0 provides two additional non-surround camera groups: one infrared stream and one ZED 2i stereo pair. The streams use the same data format as the MXSX series, with a different camera configuration.
 
 | Infrared visualization | ZED 2i stereo view A | ZED 2i stereo view B |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ ZFS0 provides two additional non-surround camera groups: one infrared stream and
 
 ### WBS0 — Wide-body mining truck
 
-WBS0 shows camera and LiDAR observations collected with a wide-body mining truck. It uses the same data format as the MX series.
+WBS0 shows camera and LiDAR observations collected with a wide-body mining truck. It uses the same data format as the MXSX series.
 
 ![WBS0 camera visualization from the wide-body mining truck](docs/images/wbs0-camera.png)
 

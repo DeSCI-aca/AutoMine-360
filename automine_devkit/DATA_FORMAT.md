@@ -10,7 +10,7 @@ Use public sequence IDs `M0S0`–`M0S6`. This reference describes the curated sa
 
 ## Supplementary sequences
 
-ZFS0 and WBS0 follow the same data format as the MX series. ZFS0 contains two non-surround camera groups (infrared and ZED 2i stereo); do not use the six-camera preview to interpret these streams. WBS0 is collected with a wide-body mining truck and includes camera and LiDAR observations. See the [visual examples](../README.md#supplementary-sequences).
+ZFS0 and WBS0 follow the same data format as the MXSX series. ZFS0 contains two non-surround camera groups (infrared and ZED 2i stereo); do not use the six-camera preview to interpret these streams. WBS0 is collected with a wide-body mining truck and includes camera and LiDAR observations. See the [visual examples](../README.md#supplementary-sequences).
 
 ## Calibration conventions
 
