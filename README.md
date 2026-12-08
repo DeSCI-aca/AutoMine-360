@@ -5,7 +5,7 @@ AutoMine-360 is a long-term multimodal dataset for surround-view perception and 
 ## Data
 
 - **Full dataset:** [Baidu Netdisk](https://pan.baidu.com/s/18EnSM1mAWwitODEINag98g), access code `u6x5`.
-- **M0S0 sample:** A 120-second excerpt (approximately 13.03 GB). Once the sample appears under [Releases](https://github.com/DeSCI-aca/AutoMine-360/releases), download all seven `M0S0-sample.tar.part-*` files and `SHA256SUMS` into one directory. Run `sha256sum -c SHA256SUMS`, then `cat M0S0-sample.tar.part-* | tar -xf -`.
+- **M0S0 sample (120 seconds):** Download `M0S0-sample.zip` and its checksum from the same [Baidu Netdisk share](https://pan.baidu.com/s/18EnSM1mAWwitODEINag98g), access code `u6x5`. A split ZIP is also being uploaded to [GitHub Releases](https://github.com/DeSCI-aca/AutoMine-360/releases) and will appear after all parts are verified.
 - **Data license:** [CC BY-NC 4.0](automine_devkit/DATA_LICENSE.md).
 
 ## M0S0 examples
@@ -57,7 +57,7 @@ python -m pip install -r requirements.txt
 python -m unittest -v
 ```
 
-Set `SAMPLE` to the extracted directory containing `manifest.json`. The loader accepts the public sequence ID `M0S0` for both archive layouts.
+For the GitHub mirror, download all `M0S0-sample.zip.part-*` files and run `cat M0S0-sample.zip.part-* > M0S0-sample.zip` first. For either source, verify with `sha256sum -c M0S0-sample.zip.sha256` and extract with `unzip M0S0-sample.zip`. Set `SAMPLE` to the extracted directory containing `manifest.json`.
 
 ```bash
 SAMPLE=/path/to/extracted-sample

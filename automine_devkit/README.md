@@ -15,7 +15,7 @@ python -m unittest -v
 
 ## Data
 
-The full dataset is available via [Baidu Netdisk](https://pan.baidu.com/s/18EnSM1mAWwitODEINag98g) (access code `u6x5`). The separately packaged **M0S0** sample is a 120-second excerpt, approximately 13.03 GB. Its download is not yet listed. See [data license](DATA_LICENSE.md) and [format reference](DATA_FORMAT.md).
+The full dataset and the standalone 120-second **M0S0** sample (`M0S0-sample.zip`) use the same [Baidu Netdisk share](https://pan.baidu.com/s/18EnSM1mAWwitODEINag98g) (access code `u6x5`). See the [project homepage](../README.md#data) for verification, extraction, and the GitHub Release mirror status. See also the [data license](DATA_LICENSE.md) and [format reference](DATA_FORMAT.md).
 
 Once the sample has been obtained, set `SAMPLE` to the directory containing `manifest.json`. The loader resolves `M0S0` for both archive layouts:
 
