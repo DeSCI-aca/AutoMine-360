@@ -37,9 +37,16 @@ class LidarScan:
 
 class Scene:
     def __init__(self, root, name):
-        if not re.fullmatch(r"scene_[0-9]+", name):
-            raise ValueError(f"Expected a local scene directory name, got {name}")
-        self.path = Path(root).resolve() / name
+        sequence = re.fullmatch(r"M0S([0-9]+)", name)
+        if sequence:
+            directory = Path(root).resolve()
+            self.path = directory / name
+            if not self.path.is_dir():
+                self.path = directory / f"scene_{sequence[1]}"
+        elif re.fullmatch(r"scene_[0-9]+", name):
+            self.path = Path(root).resolve() / name
+        else:
+            raise ValueError(f"Expected a valid sequence ID, got {name}")
         if not self.path.is_dir():
             raise FileNotFoundError(self.path)
 
@@ -110,10 +117,12 @@ def main():
         if not root.is_dir():
             raise ValueError(f"Not a dataset directory: {root}")
         if args.command == "inventory":
-            entries = (path for path in sorted(root.iterdir()) if re.fullmatch(r"scene_[0-9]+", path.name) and path.is_dir())
-            inventory = {path.name: [item.name for item in sorted(path.iterdir())] for path in entries}
+            entries = (path for path in sorted(root.iterdir())
+                       if re.fullmatch(r"(?:M0S|scene_)[0-9]+", path.name) and path.is_dir())
+            inventory = {path.name.replace("scene_", "M0S"): [item.name for item in sorted(path.iterdir())]
+                         for path in entries}
             if not inventory:
-                raise ValueError("No local scene_N directories found")
+                raise ValueError("No sequence directories found")
             print(json.dumps(inventory, indent=2))
             return
 

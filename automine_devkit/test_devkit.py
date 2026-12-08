@@ -33,12 +33,12 @@ class DevkitTests(unittest.TestCase):
 
     def test_camera_index_fallback(self):
         with tempfile.TemporaryDirectory() as directory:
-            scene = Path(directory) / "scene_0"
+            scene = Path(directory) / "M0S0"
             for camera in range(6):
                 data = scene / f"mav0/cam{camera}/data"
                 data.mkdir(parents=True)
                 (data / "1782614848.000000001.png").touch()
-            frames = list(Scene(directory, "scene_0").frames())
+            frames = list(Scene(directory, "M0S0").frames())
             self.assertEqual(len(frames), 1)
             self.assertEqual(frames[0].timestamp_ns, 1782614848000000001)
 
@@ -53,11 +53,11 @@ class DevkitTests(unittest.TestCase):
 
     def test_nearest_lidar(self):
         with tempfile.TemporaryDirectory() as directory:
-            lidar = Path(directory) / "scene_0/LiDAR"
+            lidar = Path(directory) / "M0S0/LiDAR"
             lidar.mkdir(parents=True)
             for stamp in ("1782614848.000000003", "1782614848.000000001"):
                 np.save(lidar / f"{stamp}.npy", [[1, 2, 3, 4]])
-            scene = Scene(directory, "scene_0")
+            scene = Scene(directory, "M0S0")
             query = timestamp_ns("1782614848.000000002")
             self.assertIsNone(scene.nearest_lidar(query, 0))
             scan = scene.nearest_lidar(query, 1)

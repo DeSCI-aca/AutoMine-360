@@ -34,7 +34,7 @@ def project(points, rotation, translation, calibration):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True, type=Path)
-    parser.add_argument("--scene", default="scene_0")
+    parser.add_argument("--scene", default="M0S0")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--max-gap-ms", type=int, default=60)
     args = parser.parse_args()

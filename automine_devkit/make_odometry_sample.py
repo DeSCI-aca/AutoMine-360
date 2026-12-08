@@ -18,7 +18,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--root", type=Path)
-    parser.add_argument("--scene", default="scene_0")
+    parser.add_argument("--scene", default="M0S0")
     args = parser.parse_args()
     output = args.output.resolve()
     if args.root and output.is_relative_to(args.root.resolve()):

@@ -17,28 +17,21 @@ python -m unittest -v
 
 The full dataset is available via [Baidu Netdisk](https://pan.baidu.com/s/18EnSM1mAWwitODEINag98g) (access code `u6x5`). The separately packaged **M0S0** sample is a 120-second excerpt, approximately 13.03 GB. Its download is not yet listed. See [data license](DATA_LICENSE.md) and [format reference](DATA_FORMAT.md).
 
-Once the sample has been obtained, set `SAMPLE` to the directory containing `manifest.json` and `scene_0/`:
+Once the sample has been obtained, set `SAMPLE` to the directory containing `manifest.json`. The loader resolves `M0S0` for both archive layouts:
 
 ```bash
-SAMPLE=/path/to/scene_0_sample
+SAMPLE=/path/to/extracted-sample
 mkdir -p outputs
 python verify_sample.py "$SAMPLE"
-python automine.py --root "$SAMPLE" preview scene_0 --output outputs/preview.html
-python project_front.py --root "$SAMPLE" --scene scene_0 --output outputs/projection.png
+python automine.py --root "$SAMPLE" preview M0S0 --output outputs/preview.html
+python project_front.py --root "$SAMPLE" --scene M0S0 --output outputs/projection.png
 ```
 
 The manifest covers 4,005 files. Open the HTML for a six-camera preview. The PNG shows a nearest-time front-camera LiDAR overlay, without scan deskew or ego-motion compensation.
 
-## Score the supplied predictions
+## Odometry baselines
 
-```bash
-REF="$SAMPLE/scene_0/gnss_odom.csv"
-python odometry.py "$REF" baselines/lidar.csv
-python odometry.py "$REF" baselines/vision.csv --max-gap-ms 400 \
-  --camera-extrinsics "$SAMPLE/scene_0/calib/multi_calib_result.txt"
-```
-
-See `baselines/lidar_metrics.json` and `baselines/vision_metrics.json` for expected results. LiDAR translation is metric; monocular VO has no metric scale and is evaluated using relative rotation only. These are reference odometry implementations without loop closure, not results from the paper's SLAM table.
+The supplied predictions describe LiDAR and front-camera motion, respectively. GNSS odometry describes the GNSS frame. Do not compare these predictions directly against GNSS odometry until the GNSS–LiDAR calibration is available and the poses have been converted to the same tracked frame. The older metric JSONs are retained only as diagnostic records from an unverified frame assumption, not benchmark scores. LiDAR translation is metric; monocular VO has no metric scale. Neither baseline includes loop closure.
 
 To regenerate predictions:
 

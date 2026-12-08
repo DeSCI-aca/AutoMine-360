@@ -27,7 +27,7 @@ def main():
     root, output = args.root.resolve(), args.output.resolve()
     if output.is_relative_to(root):
         parser.error("Keep the sample outside the raw data root")
-    scene = Scene(root, "scene_0")
+    scene = Scene(root, "M0S0")
     frames = scene.frames()
     first = next(frames, None)
     if first is None:
@@ -44,7 +44,7 @@ def main():
                    *sorted((scene.path / "calib/Intrinsic").glob("*-camchain.yaml"))]
     source_files = [*(image for frame in selected for image in frame.images),
                     *(scan.path for scan in scans), *calibration]
-    summary = {"local_scene": "scene_0", "paper_sequence": "M0S0", "start_ns": start,
+    summary = {"paper_sequence": "M0S0", "start_ns": start,
                "end_ns_exclusive": end, "camera_groups": len(selected), "lidar_scans": len(scans),
                "source_bytes": sum(path.stat().st_size for path in source_files)}
     print(json.dumps(summary, indent=2), flush=True)
@@ -53,7 +53,7 @@ def main():
     if args.plan:
         return
     output.mkdir()
-    target = output / scene.path.name
+    target = output / "M0S0"
     for source in source_files:
         destination = target / source.relative_to(scene.path)
         destination.parent.mkdir(parents=True, exist_ok=True)

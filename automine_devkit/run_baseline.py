@@ -96,7 +96,7 @@ def main():
     root = args.root.resolve()
     if args.output.resolve().is_relative_to(root):
         parser.error("Write predictions outside the input data root")
-    scene = Scene(root, "scene_0")
+    scene = Scene(root, "M0S0")
     frames = list(scene.frames())
     start = frames[0].timestamp_ns
     end = start + 120 * SECOND

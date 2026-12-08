@@ -20,9 +20,9 @@ AutoMine-360 is a long-term multimodal dataset for surround-view perception and 
 
 ### Sensor frames and extrinsics
 
-![M0S0 frame graph: surround cameras and LiDAR into cam0; time-varying base_link pose into map](docs/images/m0s0-frame-relationships.svg)
+![M0S0 LiDAR-centered calibration graph with documented and pending transforms](docs/images/m0s0-frame-relationships.svg)
 
-Arrows indicate coordinate-transform direction, not physical placement. See the [calibration conventions](automine_devkit/DATA_FORMAT.md#calibration-conventions) for transform composition and which parameters are included in the sample.
+LiDAR is the primary sensor. The odometry poses refer to GNSS, not LiDAR. GNSS is mounted approximately 30 cm below LiDAR; this is an installation estimate, not a calibrated transform. See the [calibration conventions](automine_devkit/DATA_FORMAT.md#calibration-conventions) for the pending sensor pairs.
 
 ## Quickstart
 
@@ -35,17 +35,14 @@ python -m pip install -r requirements.txt
 python -m unittest -v
 ```
 
-Set `SAMPLE` to the extracted directory containing `manifest.json` and `scene_0/`:
+Set `SAMPLE` to the extracted directory containing `manifest.json`. The loader accepts the public sequence ID `M0S0` for both archive layouts.
 
 ```bash
-SAMPLE=/path/to/scene_0_sample
+SAMPLE=/path/to/extracted-sample
 mkdir -p outputs
 python verify_sample.py "$SAMPLE"
-python automine.py --root "$SAMPLE" preview scene_0 --output outputs/preview.html
-python project_front.py --root "$SAMPLE" --scene scene_0 --output outputs/projection.png
-python odometry.py "$SAMPLE/scene_0/gnss_odom.csv" baselines/lidar.csv
-python odometry.py "$SAMPLE/scene_0/gnss_odom.csv" baselines/vision.csv --max-gap-ms 400 \
-  --camera-extrinsics "$SAMPLE/scene_0/calib/multi_calib_result.txt"
+python automine.py --root "$SAMPLE" preview M0S0 --output outputs/preview.html
+python project_front.py --root "$SAMPLE" --scene M0S0 --output outputs/projection.png
 ```
 
 Without the dataset, try the synthetic scoring example:

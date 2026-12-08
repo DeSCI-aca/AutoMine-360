@@ -1,45 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="385" viewBox="0 0 960 385" role="img" aria-labelledby="title desc">
-  <title id="title">M0S0 sensor frame relationships</title>
-  <desc id="desc">LiDAR points in base_link map into cam0 and into map. Cameras 1 to 5 each map into cam0. GNSS/INS-aided odometry supplies the time-varying base pose, not a static sensor extrinsic.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="485" viewBox="0 0 960 485" role="img" aria-labelledby="title description">
+  <title id="title">M0S0 LiDAR-centered calibration graph</title>
+  <desc id="description">LiDAR is the reference sensor. Solid blue arrows show documented transforms into cam0. Dashed lines are pending calibrations. GNSS is roughly 30 centimeters below LiDAR and provides the odometry frame.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#25597c"/>
+      <path d="M0 0 L10 5 L0 10 Z" fill="#16709a"/>
     </marker>
   </defs>
-  <rect width="960" height="385" rx="18" fill="#f2f6fa"/>
-  <g font-family="system-ui, sans-serif" fill="#142d42">
-    <text x="30" y="41" font-size="25" font-weight="700">M0S0 · Sensor coordinate frames</text>
-    <text x="30" y="67" font-size="14">Arrows map coordinates from source to destination. Schematic, not physical placement.</text>
-    <g stroke="#b5cbdc" stroke-width="1.5">
-      <rect x="30" y="100" width="250" height="160" rx="12" fill="white"/>
-      <rect x="400" y="139" width="190" height="83" rx="12" fill="#e0f3f8"/>
-      <rect x="710" y="139" width="220" height="83" rx="12" fill="white"/>
-      <rect x="710" y="276" width="220" height="55" rx="12" fill="#edf5eb"/>
+  <rect width="960" height="485" rx="18" fill="#f3f7fa"/>
+  <g font-family="system-ui,sans-serif" fill="#172e42">
+    <text x="28" y="37" font-size="25" font-weight="700">M0S0 · LiDAR-centered calibration graph</text>
+    <text x="28" y="62" font-size="14">Solid arrow: documented transform direction. Dashed link: calibration pending. Not to scale.</text>
+    <g fill="white" stroke="#a9bdcd" stroke-width="1.5">
+      <rect x="28" y="111" width="202" height="63" rx="10"/>
+      <rect x="314" y="111" width="145" height="63" rx="10"/>
+      <rect x="678" y="111" width="250" height="63" rx="10" fill="#e0f3f8" stroke="#16709a"/>
+      <rect x="28" y="267" width="150" height="63" rx="10"/>
+      <rect x="314" y="267" width="145" height="63" rx="10"/>
+      <rect x="500" y="267" width="115" height="63" rx="10"/>
+      <rect x="678" y="267" width="250" height="63" rx="10"/>
+      <rect x="678" y="386" width="250" height="51" rx="10" fill="#eaf4e7"/>
     </g>
-    <text x="48" y="128" font-size="15" font-weight="700">Surround cameras</text>
-    <g x="48" font-size="14">
-      <text x="48" y="153">cam1 · right-front</text>
-      <text x="48" y="175">cam2 · right-rear</text>
-      <text x="48" y="197">cam3 · rear</text>
-      <text x="48" y="219">cam4 · left-rear</text>
-      <text x="48" y="241">cam5 · left-front</text>
+    <g text-anchor="middle" font-weight="700" font-size="17">
+      <text x="129" y="138">cam1–cam5</text><text x="386" y="138">cam0</text><text x="803" y="138">LiDAR</text>
+      <text x="103" y="294">Infrared</text><text x="386" y="294">ZED 2i</text><text x="557" y="294">IMU</text>
+      <text x="803" y="294">GNSS</text><text x="803" y="418">map</text>
     </g>
-    <text x="495" y="174" text-anchor="middle" font-size="18" font-weight="700">cam0 · front</text>
-    <text x="495" y="197" text-anchor="middle" font-size="14">camera optical frame</text>
-    <text x="820" y="174" text-anchor="middle" font-size="18" font-weight="700">base_link</text>
-    <text x="820" y="197" text-anchor="middle" font-size="14">published LiDAR XYZ frame</text>
-    <text x="820" y="309" text-anchor="middle" font-size="18" font-weight="700">map · reference frame</text>
-    <g fill="none" stroke="#25597c" stroke-width="2" marker-end="url(#arrow)">
-      <path d="M 280 181 H 395"/>
-      <path d="M 710 181 H 595"/>
-      <path d="M 820 222 V 271" stroke-dasharray="5 4"/>
+    <g text-anchor="middle" font-size="13">
+      <text x="129" y="158">surround cameras</text><text x="386" y="158">front camera</text><text x="803" y="158">primary sensor</text>
+      <text x="803" y="315">odometry reference point</text>
+    </g>
+    <g fill="none" stroke="#16709a" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M230 142 H309"/><path d="M678 142 H464"/><path d="M803 330 V381"/>
+    </g>
+    <g fill="none" stroke="#805329" stroke-width="2" stroke-dasharray="6 5">
+      <path d="M178 300 H314"/><path d="M386 267 V219 H752 V174"/>
+      <path d="M557 267 V238 H778 V174"/><path d="M803 174 V267"/>
     </g>
     <g font-size="13">
-      <text x="338" y="168" text-anchor="middle">i → 0</text>
-      <text x="650" y="168" text-anchor="middle">Rcl, Pcl</text>
-      <text x="802" y="247" text-anchor="end">GNSS/INS-aided odometry</text>
-      <text x="802" y="266" text-anchor="end">time-varying pose, not an extrinsic</text>
-      <text x="30" y="356">No standalone GNSS antenna, IMU, or infrared extrinsics are documented for this sample.</text>
+      <text x="241" y="129">i → cam0</text><text x="543" y="129">Rcl, Pcl</text>
+      <text x="813" y="201">~0.30 m below</text><text x="813" y="220">mount estimate</text>
+      <text x="813" y="361">GNSS pose(t)</text>
+      <text x="28" y="461">Inter-camera calibration is documented in the source calibration; only cam0–LiDAR is packaged.</text>
     </g>
   </g>
 </svg>
