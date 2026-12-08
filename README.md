@@ -18,6 +18,12 @@ AutoMine-360 is a long-term multimodal dataset for surround-view perception and 
 
 *Nearest-time LiDAR scan projected onto the original front-camera image. Point color encodes depth.*
 
+### Sensor frames and extrinsics
+
+![M0S0 frame graph: surround cameras and LiDAR into cam0; time-varying base_link pose into map](docs/images/m0s0-frame-relationships.svg)
+
+Arrows indicate coordinate-transform direction, not physical placement. See the [calibration conventions](automine_devkit/DATA_FORMAT.md#calibration-conventions) for transform composition and which parameters are included in the sample.
+
 ## Quickstart
 
 ```bash
